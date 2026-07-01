@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Registration — SIGNAL 2026</title>
+<meta name="description" content="Choose a pass and register for SIGNAL 2026." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="dot"></span>SIGNAL</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html">Events</a>
+      <a href="speakers.html">Speakers</a>
+      <a href="contact.html">Contact</a>
+      <a href="registration.html" class="nav-cta">Register</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1H18M0 6H18M0 11H18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="wrap">
+    <span class="mono">Registration</span>
+    <h1>Choose a pass, then reserve your seat.</h1>
+    <p class="lede">Every pass includes full main-stage access, one workshop, lunch, and the closing reception. Prices rise as we get closer to October — earlier is cheaper.</p>
+  </div>
+</section>
+
+<section class="section section-border">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <div class="card ticket">
+        <span class="mono">Early Bird</span>
+        <div class="ticket-price">$249</div>
+        <p class="muted">Through August 1</p>
+        <ul>
+          <li>Full main-stage access</li>
+          <li>One workshop of your choice</li>
+          <li>Lunch &amp; closing reception</li>
+          <li>Recordings after the event</li>
+        </ul>
+        <button class="btn btn-ghost" data-ticket="Early Bird — $249">Select Early Bird</button>
+      </div>
+      <div class="card ticket featured">
+        <span class="mono">Standard</span>
+        <div class="ticket-price">$349</div>
+        <p class="muted">August 2 – Oct 13</p>
+        <ul>
+          <li>Full main-stage access</li>
+          <li>One workshop of your choice</li>
+          <li>Lunch &amp; closing reception</li>
+          <li>Recordings after the event</li>
+        </ul>
+        <button class="btn btn-primary" data-ticket="Standard — $349">Select Standard</button>
+      </div>
+      <div class="card ticket">
+        <span class="mono">Team (5+)</span>
+        <div class="ticket-price">$299<span> /seat</span></div>
+        <p class="muted">For groups of 5 or more</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>One combined invoice</li>
+          <li>Reserved team seating block</li>
+          <li>Priority workshop selection</li>
+        </ul>
+        <button class="btn btn-ghost" data-ticket="Team (5+) — $299/seat">Select Team pass</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="registration-form-section">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start; gap:48px;">
+      <div>
+        <span class="mono">Reserve your seat</span>
+        <h2>Tell us who's coming.</h2>
+        <p class="muted">Selected pass: <strong id="selected-tier-label">None yet — pick one above</strong></p>
+        <p class="muted" style="margin-top:24px;">This is a static demo site with no backend attached. Submitting the form validates your entries and shows a confirmation message, but no data is sent or stored anywhere.</p>
+      </div>
+
+      <form id="registration-form" novalidate>
+        <input type="hidden" name="ticketTier" id="ticket-tier" value="Standard — $349" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jordan Rivera" required />
+            <span class="error-msg"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jordan@company.com" required />
+            <span class="error-msg"></span>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Company name" />
+            <span class="error-msg"></span>
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option>Software Engineer</option>
+              <option>Platform / API Engineer</option>
+              <option>Product Manager</option>
+              <option>Developer Relations</option>
+              <option>Engineering Manager</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="workshop">Preferred workshop</label>
+            <select id="workshop" name="workshop">
+              <option>Designing a versioning strategy from scratch</option>
+              <option>Writing SDKs that generate themselves</option>
+              <option>No preference / undecided</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dietary">Dietary needs</label>
+            <input type="text" id="dietary" name="dietary" placeholder="Optional" />
+          </div>
+          <div class="field full">
+            <label for="notes">Anything else we should know?</label>
+            <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Complete registration</button>
+        <div id="registration-status" class="form-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="mono">Before you register</span>
+        <h2>A few common questions.</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="card faq-item" style="margin-bottom:16px;">
+        <button class="faq-question mono" aria-expanded="false" style="background:none;border:none;color:var(--text);cursor:pointer;text-align:left;width:100%;font-size:0.95rem;text-transform:none;letter-spacing:normal;">Can I get a refund if I can't attend?</button>
+        <div class="faq-answer" style="margin-top:12px;color:var(--muted);">Passes are refundable up to 14 days before the event, and transferable to a colleague at any time.</div>
+      </div>
+      <div class="card faq-item">
+        <button class="faq-question mono" aria-expanded="false" style="background:none;border:none;color:var(--text);cursor:pointer;text-align:left;width:100%;font-size:0.95rem;text-transform:none;letter-spacing:normal;">Is there a virtual-only option?</button>
+        <div class="faq-answer" style="margin-top:12px;color:var(--muted);">Main-stage talks are streamed free of charge — no pass required. Workshops and the reception are in-person only.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="logo"><span class="dot"></span>SIGNAL</a>
+        <p class="muted" style="max-width:280px; margin-top:14px;">One day, three stages, and the people building the developer platforms of everything else.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="about.html">About</a>
+          <a href="events.html">Events</a>
+          <a href="speakers.html">Speakers</a>
+          <a href="registration.html">Registration</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <a href="#">Twitter / X</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> SIGNAL Conference. All rights reserved.</span>
+      <span>Portland, OR</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
